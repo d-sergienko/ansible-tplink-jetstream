@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+tests/output/
+tests/integration/inventory.networking
+*.tar.gz

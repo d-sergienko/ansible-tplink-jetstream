@@ -1,0 +1,26 @@
+---
+- name: Manage VLANs on TP-Link JetStream switches
+  hosts: jetstream
+  gather_facts: false
+
+  tasks:
+    - name: Create VLANs 10 and 20 (idempotent)
+      ansible.netcommon.cli_config:
+        config: |
+          vlan 10
+           name "Users"
+          vlan 20
+           name "Voice"
+      notify: Save configuration
+
+    - name: Tag VLANs on the uplink port
+      ansible.netcommon.cli_config:
+        config: |
+          interface gigabitEthernet 1/0/28
+            switchport general allowed vlan 10,20 tagged
+      notify: Save configuration
+
+  handlers:
+    - name: Save configuration
+      ansible.netcommon.cli_command:
+        command: copy running-config startup-config

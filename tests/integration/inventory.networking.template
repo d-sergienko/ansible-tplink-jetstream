@@ -1,0 +1,13 @@
+# Copy to tests/integration/inventory.networking (git-ignored) and adjust.
+# Run: ansible-test network-integration --inventory "$PWD/tests/integration/inventory.networking" jetstream_cli
+[jetstream]
+switch1 ansible_host=192.0.2.10
+
+[jetstream:vars]
+ansible_connection=ansible.netcommon.network_cli
+ansible_network_os=tplink.jetstream.cli
+ansible_network_cli_ssh_type=libssh
+ansible_user=admin
+ansible_password=CHANGE_ME
+ansible_become=true
+ansible_become_method=enable

@@ -1,0 +1,27 @@
+---
+namespace: tplink
+name: jetstream
+version: 1.0.0
+readme: README.md
+authors:
+  - Dmitry Sergienko
+description: >-
+  Ansible network_cli support (terminal and cliconf plugins) for TP-Link JetStream
+  smart switches.
+license:
+  - GPL-3.0-or-later
+tags:
+  - networking
+  - network
+  - tplink
+  - jetstream
+  - switch
+  - cli
+dependencies:
+  ansible.netcommon: ">=8.0.0"
+build_ignore:
+  - .gitignore
+  - .github
+  - tests/output
+  - tests/integration/inventory.networking
+  - "*.tar.gz"

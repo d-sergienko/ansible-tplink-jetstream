@@ -1,0 +1,14 @@
+---
+- name: Run show commands on TP-Link JetStream switches
+  hosts: jetstream
+  gather_facts: false
+
+  tasks:
+    - name: Show system information
+      ansible.netcommon.cli_command:
+        command: show system-info
+      register: sysinfo
+
+    - name: Print it
+      ansible.builtin.debug:
+        var: sysinfo.stdout_lines

@@ -1,0 +1,10 @@
+---
+- name: Back up TP-Link JetStream configurations
+  hosts: jetstream
+  gather_facts: false
+
+  tasks:
+    - name: Save the running configuration to the controller
+      ansible.netcommon.cli_backup:
+        dir_path: "{{ playbook_dir }}/backups"
+        filename: "{{ inventory_hostname }}.cfg"
